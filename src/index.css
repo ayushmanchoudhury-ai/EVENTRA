@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ep-bg: #080b14;
+  --ep-surface: #101625;
+  --ep-card: #151d30;
+  --ep-accent: #5865f2;
+  --ep-violet: #9b6dff;
+  --ep-success: #22c55e;
+  --ep-warning: #f59e0b;
+  --ep-error: #ef4444;
+  --ep-text: #f8fafc;
+  --ep-muted: #94a3b8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #080b14;
+    color: #f8fafc;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #080b14;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+
+  * {
+    border-color: rgba(148, 163, 184, 0.14);
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080b14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Subtle glass surface */
+.ep-glass {
+  background: rgba(16, 22, 37, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.ep-card {
+  background: #151d30;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 10px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+.ep-card-hover {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ep-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(88, 101, 242, 0.45);
+  box-shadow: 0 16px 40px -14px rgba(88, 101, 242, 0.25);
+}
+
+.ep-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* html5-qrcode dark overrides */
+#ep-qr-reader {
+  border: none !important;
+  background: #080b14 !important;
+}
+
+#ep-qr-reader video {
+  border-radius: 12px;
+  object-fit: cover;
+}
